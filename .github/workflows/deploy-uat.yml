@@ -1,0 +1,47 @@
+name: Deploy to UAT
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: 'Git SHA to deploy (defaults to latest main)'
+        required: false
+        default: ''
+
+jobs:
+  deploy-uat:
+    name: Deploy to UAT Environment
+    runs-on: ubuntu-latest
+    environment:
+      name: uat
+      url: https://your-app-uat.example.com   # Replace with your actual UAT URL
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.sha || github.ref }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --if-present
+
+      - name: Run tests before deploy
+        run: npm test
+
+      - name: Deploy to UAT
+        run: |
+          echo "Deploying to UAT environment..."
+          echo "Commit: ${{ github.sha }}"
+          echo "Triggered by: ${{ github.actor }}"
+          # Replace with your actual UAT deploy commands
+          echo "Deploy to UAT complete!"
+
+      - name: Notify deployment
+        run: |
+          echo "UAT deployment successful for SHA ${{ github.sha }}"

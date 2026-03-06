@@ -1,0 +1,13 @@
+{
+  "name": "trunk-based-dev-demo",
+  "version": "1.0.0",
+  "description": "Demo project for trunk-based development workflow",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "test": "node --test tests/"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

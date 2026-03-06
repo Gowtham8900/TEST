@@ -1,0 +1,47 @@
+name: Deploy to Dev
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy-dev:
+    name: Deploy to Dev Environment
+    runs-on: ubuntu-latest
+    environment:
+      name: dev
+      url: https://your-app-dev.example.com   # Replace with your actual dev URL
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --if-present
+
+      - name: Run tests before deploy
+        run: npm test
+
+      - name: Deploy to Dev
+        run: |
+          echo "Deploying to DEV environment..."
+          echo "Commit: ${{ github.sha }}"
+          echo "Branch: ${{ github.ref_name }}"
+          echo "Author: ${{ github.actor }}"
+          # Replace the lines below with your actual deploy commands, e.g.:
+          # - AWS: aws s3 sync . s3://your-bucket && aws cloudfront create-invalidation ...
+          # - Azure: az webapp deploy ...
+          # - Heroku: git push heroku main
+          # - kubectl: kubectl set image deployment/app app=image:${{ github.sha }}
+          echo "Deploy to DEV complete!"
+
+      - name: Notify deployment
+        run: |
+          echo "Dev deployment successful for SHA ${{ github.sha }}"
