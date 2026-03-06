@@ -22,6 +22,24 @@ describe('getAppInfo', () => {
   });
 });
 
+describe('GET /ping', () => {
+  it('returns pong and uptime', (_, done) => {
+    const server = app.listen(0, () => {
+      const port = server.address().port;
+      http.get(`http://localhost:${port}/ping`, (res) => {
+        let body = '';
+        res.on('data', (chunk) => { body += chunk; });
+        res.on('end', () => {
+          const data = JSON.parse(body);
+          assert.strictEqual(data.pong, true);
+          assert.ok(typeof data.uptime === 'number');
+          server.close(done);
+        });
+      });
+    });
+  });
+});
+
 describe('GET /version', () => {
   it('returns version and timestamp as JSON', (_, done) => {
     const server = app.listen(0, () => {
