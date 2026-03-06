@@ -17,6 +17,13 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (req.url === '/version') {
+    const { version, timestamp } = getAppInfo();
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ version, timestamp }));
+    return;
+  }
+
   res.writeHead(404, { 'Content-Type': 'application/json' });
   res.end(JSON.stringify({ error: 'Not found' }));
 });
